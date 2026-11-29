@@ -259,9 +259,11 @@ async function ensureLayout(): Promise<{ files: Record<Role, DriveFile>; created
 
 function exclusive(task: () => Promise<void>) {
   const run = (busy ?? Promise.resolve()).then(task, task);
-  busy = run.catch(() => undefined).finally(() => {
-    if (busy === run) busy = null;
+  // Clear the flag only if nothing newer has queued behind this run.
+  const tracked: Promise<void> = run.catch(() => undefined).finally(() => {
+    if (busy === tracked) busy = null;
   });
+  busy = tracked;
   return run;
 }
 
