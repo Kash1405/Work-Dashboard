@@ -4,8 +4,8 @@ import { peekStored, setStored, subscribeAll, useStored } from "./store";
 import { TABLES, applyNotes, cellText, noteRows, notesHtml, parseNotes, type Cell, type FileRole, type Table } from "./tables";
 
 // Google Drive is the source of truth. Everything lives in a visible "Work Dashboard" folder:
-//   Dashboard Data  (Google Sheet) – one tab per input list (tasks, goals, links, events, settings,
-//                                    shortcuts, checklists, guide links)
+//   Dashboard Data  (Google Sheet) – one tab per input list (tasks, goals, goal plan, timeline, links,
+//                                    events, flows, settings, shortcuts, checklists, guide links)
 //   Dashboard Logs  (Google Sheet) – the focus session history and meeting minutes
 //   Notes           (Google Doc)   – the notes list
 //   About this folder (Google Doc) – how it works
@@ -196,7 +196,7 @@ const readme = () => `<html><body><h1>Work Dashboard</h1>
 <p>This folder is the source of truth for your Work Dashboard. The dashboard reads from it and writes back to it.</p>
 <h2>What is here</h2>
 <ul>
-<li><b>Dashboard Data</b> (Sheet): your inputs. One tab each for settings, links, daily tasks, goals, calendar events, and the Guidelines &amp; Shortcuts tab's shortcuts, checklists and links.</li>
+<li><b>Dashboard Data</b> (Sheet): your inputs. One tab each for settings, links, daily tasks, goals, the Goals tab's goal plan and timeline, calendar events, flows, and the Guidelines &amp; Shortcuts tab's shortcuts, checklists and links. Flows are stored as JSON: edit them in the dashboard, not in Sheets.</li>
 <li><b>Dashboard Logs</b> (Sheet): your focus session history and meeting minutes (one row per meeting; action items are one per line, like “[ ] Task | Owner | 2026-10-30”).</li>
 <li><b>Notes</b> (Doc): your notes. Each starts with a line like “— 2026-10-18 09:30 —”.</li>
 </ul>

@@ -1,0 +1,195 @@
+{
+ "generatedAt": "2026-11-29T13:19:52.159Z",
+ "items": [
+  {
+   "topic": "AI",
+   "source": "TechCrunch",
+   "headline": "Nvidia hits pause on chip shipments to Southeast Asia",
+   "summary": "Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.",
+   "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+   "image": "",
+   "published": "2026-11-26T20:03:54.000Z",
+   "coverage": 3
+  },
+  {
+   "topic": "Technology",
+   "source": "BBC News",
+   "headline": "Pensions and benefits services still down after 'cyber incident'",
+   "summary": "The UK's former chief technology officer says the Department for Work and Pensions may have been hit by hackers, but the government has not confirmed that.",
+   "url": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss",
+   "image": "https://ichef.bbci.co.uk/news/640/cpsprodpb/8250/live/ce59c850-eb44-11f1-867f-2ba50c8646d5.jpg",
+   "published": "2026-11-28T16:01:09.000Z",
+   "coverage": 2
+  },
+  {
+   "topic": "AI",
+   "source": "TechCrunch",
+   "headline": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+   "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+   "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+   "image": "",
+   "published": "2026-11-28T17:46:47.000Z",
+   "coverage": 2
+  },
+  {
+   "topic": "AI",
+   "source": "TechCrunch",
+   "headline": "Anthropic denies that Claude is ‘trained to sabotage work’",
+   "summary": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+   "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "image": "",
+   "published": "2026-11-28T20:45:00.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "AI",
+   "source": "The Guardian",
+   "headline": "AI labs sitting on ‘bombshell’ revelations that could cause global chaos, experts believe",
+   "summary": "Exclusive: AI may have cracked decades-old maths problems that underpin encryption at banks and government agencies AI companies are sitting on “bombshell” revelations that could disrupt a cornerstone of security for banks and governments in as soon as a few…",
+   "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
+   "image": "https://i.guim.co.uk/img/media/f08944d0a359b09c93c14ea8aeeac1ec4a540ba1/1397_0_5399_4320/master/5399.jpg?width=700&quality=85&auto=format&fit=max&s=082aa38bbbde5db2afb758246163141b",
+   "published": "2026-11-28T18:37:22.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Agentic AI",
+   "source": "WSJ",
+   "headline": "Cisco, OpenAI Launch Project to Safeguard Agentic AI",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQWRzSVl5NXdtMlRvTWxOYmItRm53SkNyVGdNOVhPSkZGMV82cHJhdWNYeDRrLVlUaUxPTC1QX0IyX2d4UkNKTkF1NVd3d21tcUc5QWk4Wm1qUWl3QlVxOFBJV3lpaWxreUxWaEdpRXZpR29YcUpsa1dJYkVGMDh4a0llVUZJaDBYa3ZsbWNR?oc=5",
+   "image": "",
+   "published": "2026-11-29T09:02:54.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "AI",
+   "source": "The Verge",
+   "headline": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+   "summary": "Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Photo Editor app and builds on the existing Move tool. Users…",
+   "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/samsung-galaxy-s26-plus-7.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "published": "2026-11-28T18:54:58.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Technology",
+   "source": "The Guardian",
+   "headline": "Tears and defiance: mathematicians grapple to find meaning after flurry of AI solutions",
+   "summary": "After feeling overwhelmed by AI’s power, leading professors say value in maths is more than simply finding solutions to problems The mood at the Royal Society meeting was anxious, to say the least. The gathering, a full house of more than 300 in-person and 700…",
+   "url": "https://www.theguardian.com/science/2026/nov/29/mathematicians-finding-meaning-amid-ai-solutions",
+   "image": "https://i.guim.co.uk/img/media/0c22ffcb4fedc6fcc9a3c1433860db22fbadd1be/600_0_6046_4835/master/6046.jpg?width=700&quality=85&auto=format&fit=max&s=f06668108996bb2b88cdfac1f1c367a5",
+   "published": "2026-11-29T06:00:03.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Agentic AI",
+   "source": "EY",
+   "headline": "How retail will need to adapt for different agentic futures",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcDVTLVNRX1FoSkhBbi1OQ21SYnJycnBqT2ExSmRLdXhyRk9rdi1ZOUpQR3RhcTlPUDVNM19qZkthUC04N0tnRTZhdHJVNjdCdlFtTk5CZHp4THBpZEhkNVBPQTRQSThKMTR5eXhtSmI5VVhSTF9odUlDNVZEQzREM3JyUWtOcms3UFFBR3ctam5lLTVLUFlYWlB3MThtV25HeGc?oc=5",
+   "image": "",
+   "published": "2026-11-29T01:05:54.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Technology",
+   "source": "TechCrunch",
+   "headline": "Iran reportedly used Starlink in military operations against U.S.",
+   "summary": "Sounds like SpaceX CEO Elon Musk was not happy when he found out.",
+   "url": "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+   "image": "",
+   "published": "2026-11-28T22:28:01.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Consulting",
+   "source": "PwC",
+   "headline": "AI is accelerating arrival of Q-Day",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMXp0dEZlLUdjb0oxZjFsbGd4VmdOYWlIVkQ5R1dCR1hvNklQTUxJZ0FvT2NYV3AzZ1g3QzhVZ2VINTREd1ZiZURqSkJMQU9GTGd0MHRJd1JUZWMzb2ZWUTY5bW9CalF5cEFfbkZyVVpTa0ZaQzdJSGRPZnNZMlh2WGNxbEMtSjJXaVd6dVRTZ2xQNDc3SFFRVkN4WVBJZnd0cnRzNktpNDZpM3lwc0E?oc=5",
+   "image": "",
+   "published": "2026-11-29T10:11:26.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Technology",
+   "source": "The Guardian",
+   "headline": "Who will reap the riches of the AI Gilded Age?",
+   "summary": "It could portend a future in which owners of capital take all, or enable small businesses to reap huge productivity gains Artificial intelligence hasn’t quite recreated the Gilded Age, yet. Dario Amodei and his six co-founders have been made immensely rich…",
+   "url": "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality",
+   "image": "https://i.guim.co.uk/img/media/54b95db96a7e335fb27a599e69442a5c7588a445/467_0_4679_3742/master/4679.jpg?width=700&quality=85&auto=format&fit=max&s=d6f89c66d78fc1a07ed491000387f4ec",
+   "published": "2026-11-29T11:00:07.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Technology",
+   "source": "The Guardian",
+   "headline": "Trump’s Nvidia intervention shows disdain for voters’ corruption concerns",
+   "summary": "The president’s pressure to reinstate Jensen Huang as CEO is calculated to have increased his personal wealth by $15m If the Republicans’ thumping rejection in the midterms was meant as a rebuke over voters’ fears about rising corruption, Donald Trump’s brazen…",
+   "url": "https://www.theguardian.com/us-news/2026/nov/29/trump-nvidia-corruption-concerns-jensen-huang",
+   "image": "https://i.guim.co.uk/img/media/2d3832750b4e0b3435ab9c1da113cb94cdd8b8cf/253_0_3293_2633/master/3293.jpg?width=700&quality=85&auto=format&fit=max&s=60ea54a858d24299ec9fc27ae82ba4cb",
+   "published": "2026-11-29T11:00:06.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Consulting",
+   "source": "Consulting.us",
+   "headline": "KPMG rolls out three new AI cybersecurity offerings",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcG1kTmczSmh3SFZ0RzJLNjVxNU8ycG1jRGhnd0EtMnF6dmhETWwtUTEtd1dnUkwzQWNTNkotY2F2ZlJSb0VTYnluRk1zMHBZdzNZX1R6VzQwRktaSVIwR3VybVI1Um5uNExzNWl4UUdTWWdvQi05bU8teDR4NGQ5U1JGVDN0Z2NHVGtjaEdlY0o3clpJNXZZ0gGXAUFVX3lxTE5wbWROZzNKaHdIVnRHMks2NXE1TzJwbWNEaGd3QS0ycXp2aERNbC1RMS13V2dSTDNBY1M2Si1jYXZmUlJvRVNieW5GTXMwcFl3M1lfVHpXNDBGS1pJUjBHdXJtUjVSbm40THM1aXhRR1NZZ29CLTltTy14NHg0ZDlTUkZUM3RnY0dUa2NoR2VjSjdyWkk1dlk?oc=5",
+   "image": "",
+   "published": "2026-11-27T16:29:48.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Agentic AI",
+   "source": "EY",
+   "headline": "Three lines of defense in the age of agentic AI",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRVNSUGpHWDVsdXV1VW52SFlKTnl5UzdSdUdHeWtFb3doYy1ZTFBoQ0xhWkt2dTJrSV92c2ljMkRveFQ0c3ZkeUNHVl8zMkw4VXNsbjJUMTYzTDhwdnVuQWNDSmJMWS11M2RTQ095cFlMWTJjdG01SHdsbm9FckdBMll2MzdsbDBoeDdNS0pBbjJiYWhIZk50a1NDcnA3V0JOTFV6Z1dydDVyUGJ4anIyazFVdnY?oc=5",
+   "image": "",
+   "published": "2026-11-26T23:31:39.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Agentic AI",
+   "source": "The Guardian",
+   "headline": "Pizza history: AI agent’s cardless purchase is a first for UK",
+   "summary": "Papa John’s order was made without sharing bank security details – tech that could revolutionise shopping Retailers enter the unknown with AI shopping assistants on Black Friday An order of Papa John’s margherita pizzas has become the first purchase in the UK…",
+   "url": "https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer",
+   "image": "https://i.guim.co.uk/img/media/bf6bce003fbe74cd0f36f89414dd7b2fb6f3888f/996_0_5020_4016/master/5020.jpg?width=700&quality=85&auto=format&fit=max&s=09cdb07124a9ce2d62fc921d00c94306",
+   "published": "2026-11-27T09:53:11.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Consulting",
+   "source": "EY",
+   "headline": "How GCCs are powering AI-native customer service",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMUFiaE0tTUFyWjZLUURXcXdiazltVmF0TWEwaW5CemhzTC00ZllSWmZYMThBck55YktaWHVmSG5Xb3d6VmhabDBtRlBrcjRaV3d5T2J0Q0xGMVNnZ2JfWG82QmxLU2lNbUVyUGlxQk1KWk9OdjRqcmd2d29fcW95M0w3QUhEVWJHUG1WR2J4bG1HMjVNUjVQMEFOc05mZU11cmtWVXNEZzVIYnRWanYzQ1p1d1NSRG1XR3o0?oc=5",
+   "image": "",
+   "published": "2026-11-27T06:05:56.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Consulting",
+   "source": "Deloitte",
+   "headline": "State of AI in the Enterprise in 2026",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdUc4aTdMcjJ1bXMyWkVNRWlleWdpS1FwNzNjQnptSmZ0SVk5ZkE2WVJfYTVNMjBaYV9Udk1EYXFYTVJMRjRKMmZiV1ZmSlFxWFNvQ1gtX21tYVNFS01jcVRQVUdzTGNBSjBkLWRrdFFfZlJQUkZtUXFmRkxVMjZ3aVVoejNTRlhRdVVQeXN4dThRYmI3VWx4QWJnTU1YN2IzNnBzb3paRHRGQQ?oc=5",
+   "image": "",
+   "published": "2026-11-26T14:30:18.000Z",
+   "coverage": 1
+  },
+  {
+   "topic": "Consulting",
+   "source": "Fortune",
+   "headline": "As AI reshapes work, Black and Latino workers are 20% likelier to need a new career, McKinsey says",
+   "summary": "",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbUExN0JOakJfbWQzNFAtckNBaW85VVI3ZFJsMU1ZWE5RVHgxZW1abEVsQjduMzFFcXY3TGxQdkh3NElvTi1VLXBVN19vekNfbUJ0YkhJSloyV2UtaE1fYmxKMDhuR1l2dGM3S3QwaTMyNGJvMXoxWkpQX09KQnFmNnFzc1RhX0FEcElUT19pbFgtLWFvTzdSdTBEVi1MRjNMalE?oc=5",
+   "image": "",
+   "published": "2026-11-27T08:00:00.000Z",
+   "coverage": 1
+  }
+ ]
+}

@@ -1,9 +1,11 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { Icon, Panel, PanelTitle } from "../components/ui";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { DoneToggle, Icon, Panel, PanelTitle } from "../components/ui";
 import { buildings } from "../lib/buildings";
 import { quotes, useDailyTasks, useEvents, useGoals, useLinks, useNotes, useSettings, type QuickLink } from "../lib/data";
 import { authorize, createGoogleEvent, deleteGoogleEvent, disconnectGoogle, hasToken, preloadGoogle, syncGoogle, useGcalEvents, useGcalSettings, useGcalStatus } from "../lib/gcal";
 import { googleClientId, hasEnvClientId, useGoogleClientId } from "../lib/google";
+import { NEWS_TOPICS, RECHECK_MS, refreshNews, useNewsFeed, useNewsStatus } from "../lib/news";
+import { useStored } from "../lib/store";
 import { atTime, dateKey, pad, parseDateKey, relativeDay, submitOnEnter, timeLabel, uid, useNow } from "../lib/utils";
 
 export default function Overview() {
@@ -23,6 +25,7 @@ export default function Overview() {
           <NotesPanel/>
         </aside>
       </div>
+      <NewsPanel/>
     </main>
   );
 }
@@ -183,8 +186,13 @@ function PlanPanel() {
   const [goalText, setGoalText] = useState("");
   const [goalTag, setGoalTag] = useState("");
   const [editing, setEditing] = useState<{ id: string; text: string; time: string } | null>(null);
+  // Completed tasks and goals stay hidden until you choose to show them (remembered per device).
+  const [showDoneTasks, setShowDoneTasks] = useStored("tasks.showDone", false);
+  const [showDoneGoals, setShowDoneGoals] = useStored("goals.showDone", false);
   const doneCount = tasks.filter((task) => task.done).length;
-  const sortedTasks = [...tasks].sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
+  const goalsDone = goals.filter((goal) => goal.done).length;
+  const sortedTasks = tasks.filter((task) => showDoneTasks || !task.done).sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
+  const shownGoals = goals.filter((goal) => showDoneGoals || !goal.done);
 
   const addTask = () => {
     if (!taskText.trim()) return;
@@ -210,7 +218,10 @@ function PlanPanel() {
       <PanelTitle eyebrow="TODAY" title="Tasks & Goals" action={<span className="progress-label">{doneCount} of {tasks.length} tasks done</span>}/>
       <div className="plan-grid">
         <section className="plan-section">
-          <div className="subhead"><h3>Daily Tasks</h3><span>Stay until you close them</span></div>
+          <div className="subhead">
+            <h3>Daily Tasks</h3>
+            <DoneToggle count={doneCount} shown={showDoneTasks} onToggle={() => setShowDoneTasks(!showDoneTasks)}/>
+          </div>
           <div className="task-progress"><span style={{ width: `${tasks.length ? (doneCount / tasks.length) * 100 : 0}%` }}/></div>
           <div className="task-list">
             {sortedTasks.map((task) => editing?.id === task.id ? (
@@ -230,6 +241,7 @@ function PlanPanel() {
               </div>
             ))}
             {tasks.length === 0 && <p className="empty">No tasks yet. Add what you need to get done today.</p>}
+            {tasks.length > 0 && sortedTasks.length === 0 && <p className="empty all-done"><Icon name="check" size={14}/> All done. {doneCount} completed {doneCount === 1 ? "task is" : "tasks are"} hidden.</p>}
           </div>
           <form className="quick-add with-extra" onKeyDown={submitOnEnter} onSubmit={(event) => { event.preventDefault(); addTask(); }}>
             <input value={taskText} onChange={(event) => setTaskText(event.target.value)} placeholder="Add a task..." aria-label="New task"/>
@@ -239,9 +251,15 @@ function PlanPanel() {
         </section>
 
         <section className="plan-section">
-          <div className="subhead"><h3>Overall Goals</h3><span>{goals.filter((goal) => goal.done).length} of {goals.length} achieved</span></div>
+          <div className="subhead">
+            <h3>Overall Goals</h3>
+            <span className="subhead-actions">
+              <span>{goalsDone} of {goals.length} achieved</span>
+              <DoneToggle count={goalsDone} shown={showDoneGoals} onToggle={() => setShowDoneGoals(!showDoneGoals)}/>
+            </span>
+          </div>
           <div className="goal-list">
-            {goals.map((goal) => (
+            {shownGoals.map((goal) => (
               <div className={`goal-row ${goal.done ? "done" : ""}`} key={goal.id}>
                 <button className="checkbox" onClick={() => toggleGoal(goal.id)} aria-label={`${goal.done ? "Uncheck" : "Check"} ${goal.text}`}>{goal.done && <Icon name="check" size={13}/>}</button>
                 <div className="goal-body">
@@ -256,6 +274,7 @@ function PlanPanel() {
               </div>
             ))}
             {goals.length === 0 && <p className="empty">No goals yet. What are you working towards this quarter?</p>}
+            {goals.length > 0 && shownGoals.length === 0 && <p className="empty all-done"><Icon name="check" size={14}/> Every goal achieved. {goalsDone} hidden.</p>}
           </div>
           <form className="quick-add with-extra" onKeyDown={submitOnEnter} onSubmit={(event) => { event.preventDefault(); addGoal(); }}>
             <input value={goalText} onChange={(event) => setGoalText(event.target.value)} placeholder="Add a goal..." aria-label="New goal"/>
@@ -494,6 +513,114 @@ function LinksPanel() {
           </form>
         </>
       )}
+    </Panel>
+  );
+}
+
+const sinceLabel = (iso: string) => {
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (!Number.isFinite(mins)) return "";
+  if (mins < 60) return `${Math.max(1, mins)}m ago`;
+  if (mins < 48 * 60) return `${Math.round(mins / 60)}h ago`;
+  return `${Math.round(mins / 1440)}d ago`;
+};
+
+function NewsPanel() {
+  const [feed] = useNewsFeed();
+  const [status] = useNewsStatus();
+  const [topic, setTopic] = useStored("news.topic", "All");
+  const [paused, setPaused] = useState(false);
+  const [view, setView] = useState({ first: 0, last: 0 });
+  const track = useRef<HTMLDivElement>(null);
+  const items = feed.items ?? [];
+  const rank = (name: string) => NEWS_TOPICS.indexOf(name) + 1 || NEWS_TOPICS.length + 1;
+  const topics = ["All", ...Array.from(new Set(items.map((item) => item.topic).filter(Boolean))).sort((a, b) => rank(a) - rank(b))];
+  const current = topics.includes(topic) ? topic : "All";
+  const shown = items.filter((item) => current === "All" || item.topic === current);
+  const count = (name: string) => (name === "All" ? items.length : items.filter((item) => item.topic === name).length);
+
+  // Load on open and look for a newer file every half hour (the site rebuilds it every 2 hours).
+  useEffect(() => {
+    refreshNews();
+    const timer = window.setInterval(refreshNews, RECHECK_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // Which cards are in view, for the "1–4 of 20" counter.
+  const GAP = 16;
+  const measure = () => {
+    const el = track.current;
+    if (!el || !el.children.length) return;
+    const card = (el.children[0] as HTMLElement).offsetWidth + GAP;
+    const first = Math.round(el.scrollLeft / card);
+    setView({ first, last: Math.min(shown.length, first + Math.max(1, Math.floor((el.clientWidth + GAP) / card))) });
+  };
+  useEffect(() => {
+    track.current?.scrollTo({ left: 0 });
+    measure();
+  }, [current, shown.length]);
+
+  // Move a whole page of cards, wrapping around at either end.
+  const step = (direction: 1 | -1) => {
+    const el = track.current;
+    if (!el || !el.children.length) return;
+    const card = (el.children[0] as HTMLElement).offsetWidth + GAP;
+    const perPage = Math.max(1, Math.floor((el.clientWidth + GAP) / card));
+    const lastStart = Math.max(0, el.children.length - perPage);
+    const at = Math.round(el.scrollLeft / card);
+    const next = direction === 1 ? (at >= lastStart ? 0 : Math.min(lastStart, at + perPage)) : at <= 0 ? lastStart : Math.max(0, at - perPage);
+    el.scrollTo({ left: next * card, behavior: "smooth" });
+    setView({ first: next, last: Math.min(el.children.length, next + perPage) });
+  };
+
+  // Glide on its own every few seconds; pause while the pointer or focus is on it.
+  useEffect(() => {
+    if (paused || shown.length < 2) return;
+    const timer = window.setInterval(() => step(1), 9000);
+    return () => window.clearInterval(timer);
+  }, [paused, shown.length]);
+
+  return (
+    <Panel className="news-panel">
+      <PanelTitle
+        eyebrow={feed.generatedAt ? `UPDATED ${sinceLabel(feed.generatedAt).toUpperCase()} · AGENTIC AI · TECHNOLOGY · CONSULTING` : "AGENTIC AI · TECHNOLOGY · CONSULTING"}
+        title="Tech & AI Briefing"
+        action={
+          <div className="news-actions">
+            {shown.length > 0 && <span className="news-count">{view.first + 1}–{view.last} of {shown.length}</span>}
+            <div className="month-arrows">
+              <button onClick={() => step(-1)} aria-label="Previous stories">‹</button>
+              <button onClick={() => step(1)} aria-label="Next stories">›</button>
+            </div>
+            <button className="secondary-button compact" onClick={() => refreshNews()} disabled={status.busy}><Icon name="refresh" size={14}/> {status.busy ? "Loading…" : "Refresh"}</button>
+          </div>
+        }
+      />
+      {status.error && <p className="cal-error">{status.error}</p>}
+      {topics.length > 2 && (
+        <div className="news-topics" role="tablist" aria-label="News topics">
+          {topics.map((name) => (
+            <button key={name} role="tab" aria-selected={name === current} className={name === current ? "active" : ""} onClick={() => setTopic(name)}>
+              {name}<b>{count(name)}</b>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="news-track" ref={track} onScroll={measure} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+        {shown.map((item) => (
+          <article className={`news-card topic-${item.topic.toLowerCase().replace(/[^a-z]+/g, "-")}`} key={item.url}>
+            <a className="news-image" href={item.url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+              {item.image ? <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer"/> : <span><Icon name={item.topic === "Consulting" ? "building" : item.topic === "Technology" ? "bolt" : "flow"} size={30}/>{item.topic}</span>}
+              <em>{item.topic}</em>
+            </a>
+            <small>{item.source || hostOf(item.url)}{item.published ? ` · ${sinceLabel(item.published)}` : ""}{(item.coverage ?? 0) > 1 && <b className="news-coverage" title="Outlets carrying this story">{item.coverage} outlets</b>}</small>
+            <h3><a href={item.url} target="_blank" rel="noreferrer">{item.headline}</a></h3>
+            {item.summary && <p>{item.summary}</p>}
+            <a className="news-source" href={item.url} target="_blank" rel="noreferrer">Read story <Icon name="external" size={12}/></a>
+          </article>
+        ))}
+      </div>
+      {items.length === 0 && !status.busy && !status.error && <p className="empty">No stories yet.</p>}
     </Panel>
   );
 }

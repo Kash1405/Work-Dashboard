@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Rebuild every 2 hours so the Tech & AI Briefing stays fresh.
+    - cron: "41 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,6 +27,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Fetch latest news
+        # If the feeds can't be read, keep the news that is already live (or the copy in the repo).
+        run: |
+          node scripts/fetch-news.mjs || curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/news.json" -o public/news.json || true
       - run: npm run build
         env:
           GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/

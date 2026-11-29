@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Icon, Panel, PanelTitle } from "../components/ui";
+import { DoneToggle, Icon, Panel, PanelTitle } from "../components/ui";
 import { timerRemaining, useDailyTasks, useFocusDraft, useFocusFlash, useFocusLogs, useFocusTimer } from "../lib/data";
 import { useCompleteSession } from "../lib/focus";
+import { useStored } from "../lib/store";
 import { dateKey, formatDuration, pad, relativeDay, timeLabel, useNow } from "../lib/utils";
 
 const presets = [15, 25, 45, 60, 90];
@@ -15,6 +16,8 @@ export default function Focus() {
   const [flash, setFlash] = useFocusFlash();
   const [custom, setCustom] = useState("");
   const complete = useCompleteSession();
+  // The log of completed work stays folded away until you choose to show it.
+  const [showLog, setShowLog] = useStored("focus.showLog", false);
 
   const running = timer.endsAt !== null;
   const remaining = timerRemaining(timer, now.getTime());
@@ -112,9 +115,17 @@ export default function Focus() {
           <div className="log-summary">
             <span>Today <b>{formatDuration(todaySeconds)}</b> · {todayLogs.length} done</span>
             <span>All time <b>{formatDuration(totalSeconds)}</b></span>
-            {logs.length > 0 && <button className="text-button" onClick={() => window.confirm("Clear the whole task log?") && setLogs([])}>Clear log</button>}
+            <DoneToggle count={logs.length} shown={showLog} onToggle={() => setShowLog(!showLog)} noun="logged"/>
+            {logs.length > 0 && showLog && <button className="text-button" onClick={() => window.confirm("Clear the whole task log?") && setLogs([])}>Clear log</button>}
           </div>
         }/>
+        {logs.length > 0 && !showLog ? (
+          <button className="log-hidden" onClick={() => setShowLog(true)}>
+            <Icon name="eyeOff" size={15}/>
+            <span><b>{logs.length} completed {logs.length === 1 ? "session is" : "sessions are"} hidden</b> Click to show the full log.</span>
+            <Icon name="chevron" size={15}/>
+          </button>
+        ) : (
         <div className="log-table">
           <div className="log-header"><span>Task</span><span>Notes</span><span>Time taken</span><span>Completed at</span><span/></div>
           {logs.map((log) => {
@@ -131,6 +142,7 @@ export default function Focus() {
           })}
           {logs.length === 0 && <p className="empty padded">Nothing logged yet. Finish a session, or log a task you just completed, and it lands here with the time.</p>}
         </div>
+        )}
       </Panel>
     </main>
   );

@@ -1,6 +1,9 @@
 import type { ActionItem, CalEvent, DailyTask, FocusLog, Goal, Meeting, Note, QuickLink, Settings } from "./data";
+import { FLOWS_KEY, normalizeDoc, serializeDoc, type Flow } from "./flows";
+import { GOAL_STATUSES, type GoalRow } from "./goals";
 import { asGuideApp, defaultChecklists, defaultShortcuts, type Checklist, type GuideLink, type Shortcut } from "./guides";
 import { peekStored, setStored } from "./store";
+import { TIMELINE_HIDDEN, TIMELINE_ITEMS, TIMELINE_ORDER, orderRows, type TimelineItem } from "./timeline";
 import { pad, uid } from "./utils";
 
 // How the dashboard maps onto the "Work Dashboard" folder in Google Drive.
@@ -150,6 +153,82 @@ const checklistsTable: Table = {
   },
 };
 
+// Goals tab
+const goalPlanTable = listTable<GoalRow>("data", "Goal Plan", "goals.table", [
+  ["Type", (g) => g.type, (s) => ({ type: s })],
+  ["Goal", (g) => g.skill, (s) => ({ skill: s })],
+  ["Description", (g) => g.description, (s) => ({ description: s })],
+  ["Comments", (g) => g.comments, (s) => ({ comments: s })],
+  ["Start Date", (g) => g.start ?? "", (s) => ({ start: s.trim() ? date(s) : "" })],
+  ["End Date", (g) => g.end ?? "", (s) => ({ end: s.trim() ? date(s) : "" })],
+  ["Status", (g) => g.status, (s) => ({ status: GOAL_STATUSES.find((x) => x.toLowerCase() === s.trim().toLowerCase()) ?? "Not Started" })],
+]);
+
+// Timeline rows in their on-screen order. "Goal" rows mirror the Goal Plan tab (edit those there);
+// "Item" rows exist only on the timeline. Reorder rows here to reorder the timeline.
+const timelineTable: Table = {
+  file: "data",
+  sheet: "Timeline",
+  headers: ["ID", "Kind", "Title", "Start Date", "End Date", "Status", "Notes", "Hidden"],
+  keys: [TIMELINE_ITEMS, TIMELINE_ORDER, TIMELINE_HIDDEN, "goals.table"],
+  rows: () => {
+    const hidden = new Set(get<string[]>(TIMELINE_HIDDEN, []));
+    return orderRows(get<string[]>(TIMELINE_ORDER, []), get<GoalRow[]>("goals.table", []), get<TimelineItem[]>(TIMELINE_ITEMS, []))
+      .map((r) => [r.id, r.kind === "goal" ? "Goal" : "Item", r.title, r.start, r.end, r.status, r.notes, r.kind === "goal" && hidden.has(r.id)]);
+  },
+  apply: (rows) => {
+    const list = rows.filter((r) => r[0]?.trim() || r[2]?.trim());
+    if (!list.length) return; // an empty or brand-new tab never wipes this device's timeline
+    const withIds = list.map((r) => [r[0].trim() || uid(), ...r.slice(1)]);
+    setStored<TimelineItem[]>(TIMELINE_ITEMS, withIds.filter((r) => !/^goal$/i.test((r[1] ?? "").trim())).map((r) => ({
+      id: r[0], title: r[2] ?? "", start: r[3]?.trim() ? date(r[3]) : "", end: r[4]?.trim() ? date(r[4]) : "",
+      status: GOAL_STATUSES.find((x) => x.toLowerCase() === (r[5] ?? "").trim().toLowerCase()) ?? "Not Started", notes: r[6] ?? "",
+    })));
+    setStored<string[]>(TIMELINE_ORDER, withIds.map((r) => r[0]));
+    setStored<string[]>(TIMELINE_HIDDEN, withIds.filter((r) => yes(r[7] ?? "")).map((r) => r[0]));
+  },
+};
+
+// Each flow is one row; its shapes and connectors are JSON spread over a few "Data" cells
+// (Sheets caps a cell at 50,000 characters). Edit flows in the dashboard, not in Sheets.
+const FLOW_CHUNK = 45000;
+const FLOW_CHUNKS = 8;
+const flowDataHeaders = Array.from({ length: FLOW_CHUNKS }, (_, i) => (i ? `Data ${i + 1}` : "Data"));
+export const FLOW_MAX_CHARS = FLOW_CHUNK * FLOW_CHUNKS;
+const flowsTable: Table = {
+  file: "data",
+  sheet: "Flows",
+  headers: ["ID", "Name", "Status", "Description", "Shapes", "Connectors", "Created At", "Updated At", ...flowDataHeaders],
+  keys: [FLOWS_KEY],
+  rows: () => get<Flow[]>(FLOWS_KEY, []).map((f) => {
+    const json = serializeDoc(f);
+    const chunks = Array.from({ length: FLOW_CHUNKS }, (_, i) => json.slice(i * FLOW_CHUNK, (i + 1) * FLOW_CHUNK));
+    return [f.id, f.name, f.status === "archived" ? "Archived" : "Active", f.description, f.nodes.length, f.edges.length, f.createdAt, f.updatedAt, ...chunks];
+  }),
+  apply: (rows) => {
+    const local = get<Flow[]>(FLOWS_KEY, []);
+    setStored<Flow[]>(FLOWS_KEY, rows.filter((r) => r[0]?.trim() || r[1]?.trim()).map((r) => {
+      const id = r[0].trim() || uid();
+      const prev = local.find((f) => f.id === id);
+      let doc = prev ? { nodes: prev.nodes, edges: prev.edges } : { nodes: [], edges: [] };
+      try {
+        const json = r.slice(8, 8 + FLOW_CHUNKS).join("");
+        if (json.trim()) doc = normalizeDoc(JSON.parse(json));
+      } catch {
+        // Unreadable data (edited by hand): keep this device's copy of the drawing.
+      }
+      const now = new Date().toISOString();
+      return {
+        id, name: (r[1] ?? "").trim() || "Untitled flow", description: r[3] ?? "",
+        status: /^archiv/i.test((r[2] ?? "").trim()) ? "archived" : "active",
+        createdAt: r[6]?.trim() ? dateTime(r[6]) : prev?.createdAt ?? now,
+        updatedAt: r[7]?.trim() ? dateTime(r[7]) : prev?.updatedAt ?? now,
+        ...doc,
+      };
+    }));
+  },
+};
+
 // ---------- Dashboard Logs ----------
 
 const focusTable: Table = {
@@ -211,7 +290,7 @@ const meetingsTable: Table = {
   },
 };
 
-export const TABLES: Table[] = [settingsTable, linksTable, tasksTable, goalsTable, eventsTable, shortcutsTable, checklistsTable, guideLinksTable, focusTable, meetingsTable];
+export const TABLES: Table[] = [settingsTable, linksTable, tasksTable, goalsTable, goalPlanTable, timelineTable, eventsTable, flowsTable, shortcutsTable, checklistsTable, guideLinksTable, focusTable, meetingsTable];
 
 // ---------- Notes doc ----------
 // Each note starts with a heading line "— 2026-10-18 10:21 —"; anything above the first one is ignored.

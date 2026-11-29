@@ -1,7 +1,7 @@
 import { useStored } from "./store";
 import { uid } from "./utils";
 
-export type Tab = "Overview" | "Focus" | "Meetings" | "Guidelines";
+export type Tab = "Overview" | "Focus" | "Goals" | "Flows" | "Meetings" | "Guidelines";
 
 export type DailyTask = { id: string; text: string; time: string; done: boolean };
 export type Goal = { id: string; text: string; tag: string; progress: number; done: boolean };
@@ -58,26 +58,33 @@ export function timerRemaining(timer: FocusTimer, now = Date.now()) {
   return timer.endsAt ? Math.max(0, Math.ceil((timer.endsAt - now) / 1000)) : timer.remaining;
 }
 
+// Shown on the Overview, one every 5 hours. Kept to quotes whose wording and source are well documented.
 export const quotes = [
-  { text: "To achieve anything in this game, you must be prepared to dabble on the boundary of disaster.", by: "Stirling Moss" },
-  { text: "If you no longer go for a gap that exists, you are no longer a racing driver.", by: "Ayrton Senna" },
-  { text: "Once something is a passion, the motivation is there.", by: "Michael Schumacher" },
-  { text: "If everything seems under control, you're just not going fast enough.", by: "Mario Andretti" },
-  { text: "Leave me alone, I know what I'm doing.", by: "Kimi Räikkönen" },
-  { text: "Aerodynamics are for people who can't build engines.", by: "Enzo Ferrari" },
-  { text: "Racing is life. Anything before or after is just waiting.", by: "Steve McQueen" },
-  { text: "Straight roads are for fast cars, turns are for fast drivers.", by: "Colin McRae" },
-  { text: "The winner ain't the one with the fastest car, it's the one who refuses to lose.", by: "Dale Earnhardt" },
-  { text: "Being second is to be the first of the ones who lose.", by: "Ayrton Senna" },
-  { text: "Discipline is doing what you hate to do like you love it.", by: "Mike Tyson" },
-  { text: "Every man I meet is my master in some part, and in that I learn of him.", by: "Ralph Waldo Emerson" },
-  { text: "The only person you are destined to become is the person you decide to be.", by: "Ralph Waldo Emerson" },
-  { text: "It is not what happens to you, but how you react to it that matters.", by: "Epictetus" },
-  { text: "There is good in everything, only if we look for it.", by: "Laura Ingalls Wilder" },
-  { text: "Life has no meaning unless you add meaning to it.", by: "Anonymous" },
-  // The panel wraps every quote in “ ”, so this exchange closes and reopens them in the middle.
-  { text: "Aren't you worried?” — “Will it help?", by: "Bridge of Spies" },
-  { text: "No fear. No distractions. The ability to let that which does not matter truly slide.", by: "Fight Club" },
-  { text: "What doesn't kill you, makes you stranger.", by: "Joker, The Dark Knight" },
+  { text: "The impediment to action advances action. What stands in the way becomes the way.", by: "Marcus Aurelius, Meditations" },
+  { text: "Waste no more time arguing about what a good man should be. Be one.", by: "Marcus Aurelius, Meditations" },
+  { text: "We suffer more often in imagination than in reality.", by: "Seneca, Letters to Lucilius" },
+  { text: "He who has a why to live can bear almost any how.", by: "Friedrich Nietzsche" },
+  { text: "Everything can be taken from a man but one thing: the last of the human freedoms — to choose one's attitude in any given set of circumstances.", by: "Viktor Frankl, Man's Search for Meaning" },
+  { text: "The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly.", by: "Theodore Roosevelt" },
+  { text: "Knowing is not enough; we must apply. Willing is not enough; we must do.", by: "Johann Wolfgang von Goethe" },
+  { text: "The first principle is that you must not fool yourself — and you are the easiest person to fool.", by: "Richard Feynman" },
+  { text: "We can only see a short distance ahead, but we can see plenty there that needs to be done.", by: "Alan Turing" },
+  { text: "The best way to predict the future is to invent it.", by: "Alan Kay" },
+  { text: "The future is already here — it's just not very evenly distributed.", by: "William Gibson" },
+  { text: "Any sufficiently advanced technology is indistinguishable from magic.", by: "Arthur C. Clarke" },
+  { text: "Simplicity is prerequisite for reliability.", by: "Edsger W. Dijkstra" },
+  { text: "There is nothing so useless as doing efficiently that which should not be done at all.", by: "Peter Drucker" },
+  { text: "The essence of strategy is choosing what not to do.", by: "Michael Porter" },
+  { text: "Plans are worthless, but planning is everything.", by: "Dwight D. Eisenhower" },
+  { text: "Your work is going to fill a large part of your life, and the only way to be truly satisfied is to do what you believe is great work.", by: "Steve Jobs" },
+  { text: "Real artists ship.", by: "Steve Jobs" },
+  { text: "Be so good they can't ignore you.", by: "Steve Martin" },
+  { text: "Amateurs sit and wait for inspiration; the rest of us just get up and go to work.", by: "Stephen King, On Writing" },
+  { text: "Hard choices, easy life. Easy choices, hard life.", by: "Jerzy Gregorek" },
+  { text: "Pressure is a privilege.", by: "Billie Jean King" },
+  { text: "The best way out is always through.", by: "Robert Frost" },
+  { text: "A ship in harbor is safe, but that is not what ships are built for.", by: "John A. Shedd" },
+  { text: "Man cannot discover new oceans unless he has the courage to lose sight of the shore.", by: "André Gide" },
+  { text: "If you want to go fast, go alone. If you want to go far, go together.", by: "African proverb" },
   { text: "We must either wear out, or rust out, every one of us. My choice is to wear out.", by: "Theodore Roosevelt" },
 ];

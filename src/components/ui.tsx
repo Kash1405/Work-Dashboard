@@ -25,6 +25,18 @@ const icons: Record<string, ReactNode> = {
   copy: <><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></>,
   search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></>,
   link: <><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></>,
+  flag: <><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></>,
+  flow: <><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v3.5a2 2 0 0 0 2 2H14"/><path d="m12 12.5 2 2-2 2"/></>,
+  grip: <><circle cx="9" cy="6" r=".6"/><circle cx="15" cy="6" r=".6"/><circle cx="9" cy="12" r=".6"/><circle cx="15" cy="12" r=".6"/><circle cx="9" cy="18" r=".6"/><circle cx="15" cy="18" r=".6"/></>,
+  up: <path d="m6 15 6-6 6 6"/>,
+  down: <path d="m6 9 6 6 6-6"/>,
+  top: <><path d="M6 4h12"/><path d="m7 14 5-5 5 5"/><path d="M12 9v11"/></>,
+  undo: <><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></>,
+  sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></>,
+  moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>,
+  eye: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></>,
+  eyeOff: <><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/></>,
+  news: <><path d="M4 5h13v14a1 1 0 0 0 1 1H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v10a1 1 0 0 1-2 0"/><path d="M8 9h5M8 13h5M8 17h3"/></>,
   external: <><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></>,
 };
 
@@ -49,5 +61,16 @@ export function PanelTitle({ eyebrow, title, action }: { eyebrow: string; title:
       </div>
       {action}
     </div>
+  );
+}
+
+// "Show 3 completed" / "Hide completed": completed items stay out of the way until you ask for them.
+export function DoneToggle({ count, shown, onToggle, noun = "completed" }: { count: number; shown: boolean; onToggle: () => void; noun?: string }) {
+  if (count === 0) return null;
+  return (
+    <button className={`done-toggle ${shown ? "on" : ""}`} onClick={onToggle} aria-pressed={shown} title={shown ? `Hide ${noun} items` : `Show ${noun} items`}>
+      <Icon name={shown ? "eyeOff" : "eye"} size={13}/>
+      {shown ? `Hide ${noun}` : `Show ${count} ${noun}`}
+    </button>
   );
 }
